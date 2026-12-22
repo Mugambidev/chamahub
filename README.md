@@ -1,70 +1,43 @@
-# Getting Started with Create React App
+# ChamaHub
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Record keeping for a chama, a Kenyan savings group whose members contribute at each meeting. It's made for the treasurer, and works on a phone or a laptop.
 
-## Available Scripts
+## What it does
 
-In the project directory, you can run:
+- **Contributions:** mark who has paid at each meeting, in full or in part, and see who hasn't.
+- **Merry-go-round:** see whose turn it is, and pay out what was collected. Money that comes in late can be paid out later.
+- **Loans:** lend from the group's savings with monthly interest, record repayments and see which loans are late.
+- **Members:** see each person's savings and what they owe, and print their statement.
+- **WhatsApp:** send the group a summary of the meeting.
+- **Cash check:** compare the money you should have with the money you do have.
 
-### `npm start`
+Every change can be undone straight after you make it. There's a sample group to try it with.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## How the money works
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- A contribution fills the merry-go-round first. The rest goes to savings.
+- Loan interest is flat: KSh 10,000 at 5% a month for 3 months costs KSh 1,500.
+- ChamaHub refuses changes that don't add up, such as lending more than the savings or removing a payment that was already paid out.
+- Balances are worked out from the records each time, not stored.
+- New contribution amounts never change earlier meetings.
 
-### `npm test`
+The rules are in `src/chama.js`, separate from the screens, and are covered by tests.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Where the records are kept
 
-### `npm run build`
+The records stay in the browser you use, and aren't sent anywhere. That also means they don't appear on your other devices, and clearing the browser's data deletes them. Download a backup from **Settings** after each meeting.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+ChamaHub keeps records only. It doesn't move money or connect to M-Pesa.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Run it
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+You need Node.js 22 or newer. Run these one at a time:
 
-### `npm run eject`
+```bash
+npm install
+npm run dev
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Run the tests with `npm test`. `npm run build` makes the finished site in `dist`.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Built with React and Vite.
